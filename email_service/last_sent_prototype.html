@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UMG Artist Intelligence — Weekly Digest</title>
+<style>
+  body{margin:0;padding:0;background:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;}
+  .wrapper{max-width:640px;margin:0 auto;background:#0a0a0a;}
+  /* Header */
+  .header{background:#111;border-bottom:2px solid #e8b020;padding:32px 40px 24px;}
+  .header-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e8b020;margin-bottom:8px;}
+  .header-title{font-size:26px;font-weight:700;color:#fff;margin:0 0 4px;}
+  .header-sub{font-size:13px;color:#888;margin:0;}
+  /* Section headers */
+  .section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e8b020;padding:28px 40px 10px;border-top:1px solid #1e1e1e;}
+  .section-note{font-size:12px;color:#555;padding:0 24px 12px;line-height:1.6;}
+  /* Momentum bands */
+  .band-breakout{color:#e8b020;font-weight:700;}
+  .band-active{color:#4caf7d;font-weight:600;}
+  .band-monitoring{color:#888;}
+  /* Artist card */
+  .artist-card{margin:0 24px 16px;background:#1a1a1a;border-radius:10px;overflow:hidden;border:1px solid #2a2a2a;}
+  .artist-card-header{padding:18px 22px 14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #222;}
+  .artist-name{font-size:18px;font-weight:700;color:#fff;margin:0 0 2px;}
+  .artist-handle{font-size:12px;color:#666;}
+  .momentum-badge{text-align:right;}
+  .momentum-number{font-size:28px;font-weight:800;color:#e8b020;line-height:1;}
+  .momentum-band{font-size:10px;letter-spacing:1px;margin-top:3px;}
+  .artist-card-body{padding:16px 22px;}
+  /* Metric rows */
+  .metric-section{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#555;padding:10px 0 4px;border-bottom:1px solid #1e1e1e;margin-bottom:4px;}
+  .metric-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1e1e1e;}
+  .metric-row:last-child{border-bottom:none;}
+  .metric-label{font-size:12px;color:#888;}
+  .metric-value{font-size:13px;font-weight:600;color:#fff;}
+  .metric-value.up{color:#4caf7d;}
+  .metric-value.down{color:#e05252;}
+  .metric-value.neutral{color:#aaa;}
+  /* Badges */
+  .pill-up{display:inline-block;background:#0d2b1a;color:#4caf7d;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+  .pill-new{display:inline-block;background:#1a1000;color:#e8b020;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;}
+  .pill-chart{display:inline-block;background:#1a0010;color:#e05252;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;}
+  .pill-breakout{display:inline-block;background:#1a1000;color:#e8b020;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;border:1px solid #e8b020;}
+  /* Breakout alert */
+  .breakout-alert{margin:0 24px 16px;background:#1a1500;border:1px solid #e8b020;border-radius:8px;padding:14px 18px;display:flex;align-items:flex-start;gap:12px;}
+  .breakout-text{font-size:13px;color:#e8b020;font-weight:700;}
+  .breakout-sub{font-size:12px;color:#a07a10;margin-top:2px;}
+  /* Chart position block */
+  .chart-block{background:#111;border:1px solid #2a2a2a;border-radius:6px;padding:10px 14px;margin:8px 0;}
+  .chart-name{font-size:10px;color:#e05252;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .chart-pos{font-size:20px;font-weight:800;color:#fff;}
+  .chart-meta{font-size:11px;color:#666;margin-top:2px;}
+  .movement-up{color:#4caf7d;}
+  .movement-down{color:#e05252;}
+  /* Press link */
+  .press-link{display:block;margin:8px 0 0;padding:10px 14px;background:#111;border-radius:6px;border:1px solid #2a2a2a;text-decoration:none;}
+  .press-source{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;}
+  .press-headline{font-size:13px;color:#ccc;margin-top:3px;line-height:1.4;}
+  /* Instagram unavailable */
+  .ig-unavailable{font-size:12px;color:#555;padding:8px 0;font-style:italic;}
+  /* Chart entrants section */
+  .entrant-card{margin:0 24px 10px;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:8px;padding:14px 18px;}
+  .entrant-chart-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+  .badge-uk{background:#0a1a2a;color:#4a9eff;}
+  .badge-us{background:#2a0a0a;color:#e05252;}
+  .entrant-artist{font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;}
+  .entrant-track{font-size:12px;color:#888;}
+  .entrant-pos{font-size:13px;color:#aaa;margin-top:4px;}
+  /* Top 10 global */
+  .global-list{margin:0 24px 16px;}
+  .global-row{display:flex;align-items:center;padding:10px 14px;background:#1a1a1a;border:1px solid #222;border-radius:6px;margin-bottom:6px;}
+  .global-rank{font-size:22px;font-weight:800;color:#2a2a2a;min-width:44px;font-family:Georgia,serif;}
+  .global-info{flex:1;}
+  .global-artist{font-size:14px;font-weight:600;color:#fff;}
+  .global-sub{font-size:11px;color:#666;margin-top:2px;}
+  .global-score{text-align:right;}
+  .global-score-num{font-size:18px;font-weight:700;color:#e8b020;}
+  .global-band{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;}
+  /* Artists to Watch */
+  .atw-card{margin:0 24px 10px;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:8px;padding:14px 18px;display:flex;align-items:flex-start;gap:16px;}
+  .atw-rank{font-family:Georgia,serif;font-size:28px;font-weight:700;color:#2a2a2a;min-width:32px;line-height:1;}
+  .atw-body{flex:1;}
+  .atw-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;}
+  .atw-reason{font-size:12px;color:#888;line-height:1.5;margin-bottom:8px;}
+  .atw-stats{display:flex;gap:12px;flex-wrap:wrap;}
+  .atw-stat{font-size:11px;color:#555;}
+  .atw-stat span{color:#aaa;font-weight:600;}
+  .atw-source{font-size:11px;color:#e8b020;margin-top:6px;}
+  .atw-link{color:#555;text-decoration:none;font-size:12px;margin-top:2px;display:block;}
+  .atw-link:hover{color:#e8b020;}
+  /* Regional */
+  .trends-grid{margin:0 24px 8px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .trend-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;padding:14px 16px;}
+  .trend-region{font-size:10px;color:#e8b020;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+  .trend-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1f1f1f;}
+  .trend-row:last-child{border-bottom:none;}
+  .trend-rank{font-size:11px;color:#444;min-width:20px;}
+  .trend-artist{font-size:12px;color:#ccc;flex:1;padding:0 8px;}
+  .trend-score{font-size:11px;color:#888;}
+  .trend-score.high{color:#4caf7d;}
+  /* Top stories */
+  .story-link{display:block;margin:0 24px 8px;padding:12px 16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;text-decoration:none;}
+  .story-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+  .story-source{font-size:10px;color:#e8b020;text-transform:uppercase;letter-spacing:1px;}
+  .story-date{font-size:10px;color:#444;}
+  .story-headline{font-size:13px;color:#ccc;line-height:1.4;}
+  .story-artist-chip{display:inline-block;background:#1a1a00;color:#e8b020;font-size:10px;padding:2px 8px;border-radius:20px;margin-top:6px;}
+  /* Footer */
+  .footer{padding:28px 40px;border-top:1px solid #1e1e1e;}
+  .footer-disclaimer{font-size:11px;color:#444;line-height:1.7;margin-bottom:16px;}
+  .footer-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .footer-link{font-size:11px;color:#555;text-decoration:none;border:1px solid #2a2a2a;padding:6px 14px;border-radius:4px;}
+  .footer-link:hover{color:#e8b020;border-color:#e8b020;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ── Header ────────────────────────────────────────────────────── -->
+  <div class="header">
+    <div class="header-label">Universal Music Group · Artist Intelligence</div>
+    <div class="header-title">Weekly Artist Intelligence Report</div>
+    <div class="header-sub">
+      April 04, 2026 &nbsp;·&nbsp; 10 artists tracked
+      &nbsp;·&nbsp; 16 publications monitored
+    </div>
+  </div>
+
+  <!-- ── Chart New Entrants ─────────────────────────────────────────── -->
+  
+  <div class="section-label">New to the Charts This Week</div>
+  <p class="section-note">
+    Artists entering the official charts for the first time.
+    Scraped from Official Charts UK and Billboard Hot 100.
+  </p>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">1</div>
+    <div class="entrant-track">Swim</div>
+    <div class="entrant-pos">#1 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">2</div>
+    <div class="entrant-track">Choosin' Texas</div>
+    <div class="entrant-pos">#2 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">3</div>
+    <div class="entrant-track">Man I Need</div>
+    <div class="entrant-pos">#3 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">4</div>
+    <div class="entrant-track">I Just Might</div>
+    <div class="entrant-pos">#4 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">5</div>
+    <div class="entrant-track">Ordinary</div>
+    <div class="entrant-pos">#5 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">6</div>
+    <div class="entrant-track">Golden</div>
+    <div class="entrant-pos">#6 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">7</div>
+    <div class="entrant-track">So Easy (To Fall In Love)</div>
+    <div class="entrant-pos">#7 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">8</div>
+    <div class="entrant-track">Stateside</div>
+    <div class="entrant-pos">#8 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">9</div>
+    <div class="entrant-track">The Fate Of Ophelia</div>
+    <div class="entrant-pos">#9 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">10</div>
+    <div class="entrant-track">Folded</div>
+    <div class="entrant-pos">#10 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">11</div>
+    <div class="entrant-track">Sleepless In A Hotel Room</div>
+    <div class="entrant-pos">#11 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">12</div>
+    <div class="entrant-track">Opalite</div>
+    <div class="entrant-pos">#12 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">13</div>
+    <div class="entrant-track">Be Her</div>
+    <div class="entrant-pos">#13 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">14</div>
+    <div class="entrant-track">Back To Friends</div>
+    <div class="entrant-pos">#14 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">15</div>
+    <div class="entrant-track">Risk It All</div>
+    <div class="entrant-pos">#15 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">16</div>
+    <div class="entrant-track">Babydoll</div>
+    <div class="entrant-pos">#16 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">17</div>
+    <div class="entrant-track">Where Is My Husband!</div>
+    <div class="entrant-pos">#17 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">18</div>
+    <div class="entrant-track">Be By You</div>
+    <div class="entrant-pos">#18 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">19</div>
+    <div class="entrant-track">American Girls</div>
+    <div class="entrant-pos">#19 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">20</div>
+    <div class="entrant-track">Iloveitiloveitiloveit</div>
+    <div class="entrant-pos">#20 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">21</div>
+    <div class="entrant-track">E85</div>
+    <div class="entrant-pos">#21 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">22</div>
+    <div class="entrant-track">DTMF</div>
+    <div class="entrant-pos">#22 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">23</div>
+    <div class="entrant-track">Yukon</div>
+    <div class="entrant-pos">#23 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">24</div>
+    <div class="entrant-track">Dracula</div>
+    <div class="entrant-pos">#24 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">25</div>
+    <div class="entrant-track">Body To Body</div>
+    <div class="entrant-pos">#25 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">26</div>
+    <div class="entrant-track">Homewrecker</div>
+    <div class="entrant-pos">#26 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">27</div>
+    <div class="entrant-track">Body</div>
+    <div class="entrant-pos">#27 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">28</div>
+    <div class="entrant-track">Amen</div>
+    <div class="entrant-pos">#28 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">29</div>
+    <div class="entrant-track">Die On This Hill</div>
+    <div class="entrant-pos">#29 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">30</div>
+    <div class="entrant-track">The Fall</div>
+    <div class="entrant-pos">#30 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">31</div>
+    <div class="entrant-track">Days Like These</div>
+    <div class="entrant-pos">#31 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">32</div>
+    <div class="entrant-track">White Keys</div>
+    <div class="entrant-pos">#32 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">33</div>
+    <div class="entrant-track">Fever Dream</div>
+    <div class="entrant-pos">#33 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">34</div>
+    <div class="entrant-track">What You Saying</div>
+    <div class="entrant-pos">#34 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">35</div>
+    <div class="entrant-track">Hooligan</div>
+    <div class="entrant-pos">#35 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">36</div>
+    <div class="entrant-track">FYA</div>
+    <div class="entrant-pos">#36 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">37</div>
+    <div class="entrant-track">The Great Divide</div>
+    <div class="entrant-pos">#37 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">38</div>
+    <div class="entrant-track">Change My Mind</div>
+    <div class="entrant-pos">#38 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">39</div>
+    <div class="entrant-track">Aperture</div>
+    <div class="entrant-pos">#39 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">40</div>
+    <div class="entrant-track">Let 'Em Know</div>
+    <div class="entrant-pos">#40 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">41</div>
+    <div class="entrant-track">Normal</div>
+    <div class="entrant-pos">#41 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">42</div>
+    <div class="entrant-track">Porch Light</div>
+    <div class="entrant-pos">#42 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">43</div>
+    <div class="entrant-track">Tit For Tat</div>
+    <div class="entrant-pos">#43 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">44</div>
+    <div class="entrant-track">Lush Life</div>
+    <div class="entrant-pos">#44 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">45</div>
+    <div class="entrant-track">Pop Dat Thang</div>
+    <div class="entrant-pos">#45 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">46</div>
+    <div class="entrant-track">Rethink Some Things</div>
+    <div class="entrant-pos">#46 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">47</div>
+    <div class="entrant-track">Aliens</div>
+    <div class="entrant-pos">#47 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">48</div>
+    <div class="entrant-track">Motion Party</div>
+    <div class="entrant-pos">#48 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">49</div>
+    <div class="entrant-track">Midnight Sun</div>
+    <div class="entrant-pos">#49 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">50</div>
+    <div class="entrant-track">2.0</div>
+    <div class="entrant-pos">#50 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">51</div>
+    <div class="entrant-track">Brunette</div>
+    <div class="entrant-pos">#51 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">52</div>
+    <div class="entrant-track">Merry Go Round</div>
+    <div class="entrant-pos">#52 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">53</div>
+    <div class="entrant-track">Like Animals</div>
+    <div class="entrant-pos">#53 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">54</div>
+    <div class="entrant-track">McArthur</div>
+    <div class="entrant-pos">#54 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">55</div>
+    <div class="entrant-track">Loving Life Again</div>
+    <div class="entrant-pos">#55 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">56</div>
+    <div class="entrant-track">They Don't Know 'bout Us</div>
+    <div class="entrant-pos">#56 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">57</div>
+    <div class="entrant-track">Raindance</div>
+    <div class="entrant-pos">#57 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">58</div>
+    <div class="entrant-track">When Did You Get Hot?</div>
+    <div class="entrant-pos">#58 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">59</div>
+    <div class="entrant-track">Chanel</div>
+    <div class="entrant-pos">#59 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">60</div>
+    <div class="entrant-track">Dandelion</div>
+    <div class="entrant-pos">#60 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">61</div>
+    <div class="entrant-track">One More Night</div>
+    <div class="entrant-pos">#61 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">62</div>
+    <div class="entrant-track">The Visitor</div>
+    <div class="entrant-pos">#62 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">63</div>
+    <div class="entrant-track">Please</div>
+    <div class="entrant-pos">#63 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">64</div>
+    <div class="entrant-track">Coming Up Roses</div>
+    <div class="entrant-pos">#64 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">65</div>
+    <div class="entrant-track">Elizabeth Taylor</div>
+    <div class="entrant-pos">#65 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">66</div>
+    <div class="entrant-track">I Ain't Coming Back</div>
+    <div class="entrant-pos">#66 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">67</div>
+    <div class="entrant-track">In My Room</div>
+    <div class="entrant-pos">#67 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">68</div>
+    <div class="entrant-track">Into The Sun</div>
+    <div class="entrant-pos">#68 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">69</div>
+    <div class="entrant-track">Taste Back</div>
+    <div class="entrant-pos">#69 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">70</div>
+    <div class="entrant-track">Ready, Steady, Go!</div>
+    <div class="entrant-pos">#70 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">71</div>
+    <div class="entrant-track">Ain't A Bad Life</div>
+    <div class="entrant-pos">#71 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">72</div>
+    <div class="entrant-track">Beautiful Things</div>
+    <div class="entrant-pos">#72 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">73</div>
+    <div class="entrant-track">Turn This Truck Around</div>
+    <div class="entrant-pos">#73 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">74</div>
+    <div class="entrant-track">What He'll Never Have</div>
+    <div class="entrant-pos">#74 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">75</div>
+    <div class="entrant-track">Time's Ticking</div>
+    <div class="entrant-pos">#75 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">76</div>
+    <div class="entrant-track">Ends Of The Earth</div>
+    <div class="entrant-pos">#76 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">77</div>
+    <div class="entrant-track">Travelin' Soldier</div>
+    <div class="entrant-pos">#77 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">78</div>
+    <div class="entrant-track">Rein Me In</div>
+    <div class="entrant-pos">#78 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">79</div>
+    <div class="entrant-track">Say Why</div>
+    <div class="entrant-pos">#79 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">80</div>
+    <div class="entrant-track">Dry Spell</div>
+    <div class="entrant-pos">#80 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">81</div>
+    <div class="entrant-track">Zoo</div>
+    <div class="entrant-pos">#81 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">82</div>
+    <div class="entrant-track">Can't Sit Still</div>
+    <div class="entrant-pos">#82 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">83</div>
+    <div class="entrant-track">Who Knows</div>
+    <div class="entrant-pos">#83 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">84</div>
+    <div class="entrant-track">Mrs. Trendsetter</div>
+    <div class="entrant-pos">#84 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">85</div>
+    <div class="entrant-track">Earrings</div>
+    <div class="entrant-pos">#85 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">86</div>
+    <div class="entrant-track">Watching Us</div>
+    <div class="entrant-pos">#86 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">87</div>
+    <div class="entrant-track">Dano</div>
+    <div class="entrant-pos">#87 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">88</div>
+    <div class="entrant-track">Don't We</div>
+    <div class="entrant-pos">#88 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">89</div>
+    <div class="entrant-track">Plastic Cigarette</div>
+    <div class="entrant-pos">#89 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">90</div>
+    <div class="entrant-track">Go Away</div>
+    <div class="entrant-pos">#90 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">91</div>
+    <div class="entrant-track">Freakin' Out</div>
+    <div class="entrant-pos">#91 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">92</div>
+    <div class="entrant-track">Secondhand</div>
+    <div class="entrant-pos">#92 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">93</div>
+    <div class="entrant-track">ATM</div>
+    <div class="entrant-pos">#93 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">94</div>
+    <div class="entrant-track">I Ain't No Cowboy</div>
+    <div class="entrant-pos">#94 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">95</div>
+    <div class="entrant-track">FDO</div>
+    <div class="entrant-pos">#95 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">96</div>
+    <div class="entrant-track">Tiramisu</div>
+    <div class="entrant-pos">#96 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">97</div>
+    <div class="entrant-track">Pop</div>
+    <div class="entrant-pos">#97 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">98</div>
+    <div class="entrant-track">What You Need</div>
+    <div class="entrant-pos">#98 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">99</div>
+    <div class="entrant-track">Butterflies.</div>
+    <div class="entrant-pos">#99 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  <div class="entrant-card">
+    <span class="entrant-chart-badge badge-us">
+      Billboard Hot 100
+    </span>
+    <div class="entrant-artist">100</div>
+    <div class="entrant-track">Ever Since U Left Me</div>
+    <div class="entrant-pos">#100 &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  
+  
+
+  <!-- ── Your Artists ───────────────────────────────────────────────── -->
+  <div class="section-label">Your Artists</div>
+
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Taylor Swift</div>
+        <div class="artist-handle">
+          @taylorswift &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">120,500,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">100 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">Cruel Summer</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Billie Eilish</div>
+        <div class="artist-handle">
+          @billieeilish &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">75,200,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">95 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">BIRDS OF A FEATHER</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">The Weeknd</div>
+        <div class="artist-handle">
+          @theweeknd &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">85,300,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">97 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">Blinding Lights</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Sabrina Carpenter</div>
+        <div class="artist-handle">
+          @sabrinacarpenter &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">42,100,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">94 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">Espresso</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Chappell Roan</div>
+        <div class="artist-handle">
+          @chappellroan &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">18,500,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">91 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">Good Luck, Babe!</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+      <div class="metric-section">Press — Past Two Weeks</div>
+      
+      <a class="press-link" href="https://www.rollingstone.com/music/music-news/zara-larsson-chappell-roan-sexism-1235541618/" target="_blank" rel="noopener noreferrer">
+        <div class="press-source">Rolling Stone &#9679;</div>
+        <div class="press-headline">Zara Larsson Blasts Sexist Chappell Roan Critics: ‘You Guys Just Hate Women’</div>
+      </a>
+      
+      <a class="press-link" href="https://www.nme.com/news/music/zara-larsson-hits-out-at-sexist-chappell-roan-critics-you-guys-just-hate-women-actually-3938358?utm_source=rss&utm_medium=rss&utm_campaign=zara-larsson-hits-out-at-sexist-chappell-roan-critics-you-guys-just-hate-women-actually" target="_blank" rel="noopener noreferrer">
+        <div class="press-source">NME &#9679;</div>
+        <div class="press-headline">Zara Larsson hits out at sexist Chappell Roan critics: “You guys just hate women, actually”</div>
+      </a>
+      
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Olivia Rodrigo</div>
+        <div class="artist-handle">
+          @oliviarodrigo &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">48,700,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">92 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">vampire</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+      <div class="metric-section">Press — Past Two Weeks</div>
+      
+      <a class="press-link" href="https://pitchfork.com/news/olivia-rodrigo-announces-new-album-you-seem-pretty-sad-for-a-girl-so-in-love/" target="_blank" rel="noopener noreferrer">
+        <div class="press-source">Pitchfork &#9679;</div>
+        <div class="press-headline">Olivia Rodrigo Announces New Album You Seem Pretty Sad for a Girl So in Love</div>
+      </a>
+      
+      <a class="press-link" href="https://www.thefader.com/2026/04/02/olivia-rodrigo-album-announcement-you-seem-pretty-sad-for-a-girl-so-in-love" target="_blank" rel="noopener noreferrer">
+        <div class="press-source">The FADER &#9679;</div>
+        <div class="press-headline">All the details on Olivia Rodrigo’s new album, ‘you seem pretty sad for a girl so in love’</div>
+      </a>
+      
+      <a class="press-link" href="https://stereogum.com/2494515/olivia-rodrigo-announces-new-album-you-seem-pretty-sad-for-a-girl-so-in-love/news/" target="_blank" rel="noopener noreferrer">
+        <div class="press-source">Stereogum</div>
+        <div class="press-headline">Olivia Rodrigo Announces New Album you seem pretty sad for a girl so in love</div>
+      </a>
+      
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Charli XCX</div>
+        <div class="artist-handle">
+          @charlixcx &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">15,200,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">89 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">360</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">SZA</div>
+        <div class="artist-handle">
+          @sza &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">35,800,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">93 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">Kill Bill</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Dua Lipa</div>
+        <div class="artist-handle">
+          @dualipa &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">52,400,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">91 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">Levitating</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">Post Malone</div>
+        <div class="artist-handle">
+          @postmalone &nbsp;·&nbsp; 
+          Tracking since 2026-04-04
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">20.0</div>
+        <div class="momentum-band
+          band-monitoring">
+          Monitoring
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">58,900,000</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">92 / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value neutral">
+          0.0%
+          
+        </span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">Circles</span>
+      </div>
+      
+
+      <!-- Official Charts -->
+      
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      
+      <div class="ig-unavailable">No Instagram data available.</div>
+      
+
+      <!-- Press — past two weeks -->
+      
+
+    </div>
+  </div>
+  
+
+  <!-- ── Global Top 10 ─────────────────────────────────────────────── -->
+  <div class="section-label">Global Top 10 — Rising Artists</div>
+  <p class="section-note">
+    Ranked by momentum score (Spotify velocity 60% · Instagram engagement 30% · Press 10%).
+    Scores measure current activity only — not predictions.
+    &nbsp;&#9632; 70-100 Breakout territory &nbsp;&#9632; 40-69 Active momentum &nbsp;&#9632; 0-39 Monitoring
+  </p>
+  <div class="global-list">
+    
+    <div class="global-row">
+      <div class="global-rank">1</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Taylor Swift
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">2</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Billie Eilish
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">3</div>
+      <div class="global-info">
+        <div class="global-artist">
+          The Weeknd
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">4</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Sabrina Carpenter
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">5</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Chappell Roan
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          &nbsp;·&nbsp; 2 press mentions
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">6</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Olivia Rodrigo
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          &nbsp;·&nbsp; 4 press mentions
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">7</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Charli XCX
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">8</div>
+      <div class="global-info">
+        <div class="global-artist">
+          SZA
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">9</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Dua Lipa
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+    <div class="global-row">
+      <div class="global-rank">10</div>
+      <div class="global-info">
+        <div class="global-artist">
+          Post Malone
+          
+          
+        </div>
+        <div class="global-sub">
+          
+          
+          
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">20.0</div>
+        <div class="global-band">Monitoring</div>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- ── Artists to Watch ────────────────────────────────────────── -->
+  
+
+  <!-- ── Biggest Stories This Week ─────────────────────────────────── -->
+  
+  <div class="section-label">Biggest Stories — Past Two Weeks</div>
+  <p class="section-note">Top stories by credibility weight × recency. 16 publications monitored.</p>
+  
+  <a class="story-link" href="https://pitchfork.com/reviews/albums/sunn-o-sunn-o/" target="_blank" rel="noopener noreferrer">
+    <div class="story-meta">
+      <span class="story-source">
+        Pitchfork Reviews
+         &#9679;
+      </span>
+      <span class="story-date">
+        2026-04-04
+      </span>
+    </div>
+    <div class="story-headline">Sunn O)))</div>
+    
+  </a>
+  
+  <a class="story-link" href="https://pitchfork.com/news/james-gadson-prolific-funk-and-disco-drummer-dies-at-86/" target="_blank" rel="noopener noreferrer">
+    <div class="story-meta">
+      <span class="story-source">
+        Pitchfork
+         &#9679;
+      </span>
+      <span class="story-date">
+        2026-04-03
+      </span>
+    </div>
+    <div class="story-headline">James Gadson, Prolific Funk and Disco Drummer, Dies at 86</div>
+    
+  </a>
+  
+  <a class="story-link" href="https://pitchfork.com/news/bo-lueders-harms-way-guitarist-and-hardlore-podcast-host-dies-at-38/" target="_blank" rel="noopener noreferrer">
+    <div class="story-meta">
+      <span class="story-source">
+        Pitchfork
+         &#9679;
+      </span>
+      <span class="story-date">
+        2026-04-03
+      </span>
+    </div>
+    <div class="story-headline">Bo Lueders, Harm’s Way Guitarist and HardLore Podcast Host, Dies at 38</div>
+    
+  </a>
+  
+  <a class="story-link" href="https://pitchfork.com/news/watch-paul-simon-perform-something-so-right-on-colbert/" target="_blank" rel="noopener noreferrer">
+    <div class="story-meta">
+      <span class="story-source">
+        Pitchfork
+         &#9679;
+      </span>
+      <span class="story-date">
+        2026-04-03
+      </span>
+    </div>
+    <div class="story-headline">Watch Paul Simon Perform “Something So Right” on Colbert</div>
+    
+  </a>
+  
+  <a class="story-link" href="https://pitchfork.com/news/listen-to-ravyn-songs-bobby-reputation-dominic-fike/" target="_blank" rel="noopener noreferrer">
+    <div class="story-meta">
+      <span class="story-source">
+        Pitchfork
+         &#9679;
+      </span>
+      <span class="story-date">
+        2026-04-03
+      </span>
+    </div>
+    <div class="story-headline">Listen to Ravyn Lenae’s New Songs “Bobby” and “Reputation”</div>
+    
+  </a>
+  
+  
+
+  <!-- ── Regional Momentum ─────────────────────────────────────────── -->
+  <div class="section-label">Regional Momentum</div>
+  <p class="section-note">Based on Spotify editorial playlists per market and official chart geography.</p>
+  <div class="trends-grid">
+    
+    <div class="trend-card">
+      <div class="trend-region">UK & Ireland</div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">1</div>
+        <div class="trend-artist">Taylor Swift</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">2</div>
+        <div class="trend-artist">Billie Eilish</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">3</div>
+        <div class="trend-artist">The Weeknd</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">4</div>
+        <div class="trend-artist">Sabrina Carpenter</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">5</div>
+        <div class="trend-artist">Chappell Roan</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="trend-card">
+      <div class="trend-region">USA</div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">1</div>
+        <div class="trend-artist">Taylor Swift</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">2</div>
+        <div class="trend-artist">Billie Eilish</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">3</div>
+        <div class="trend-artist">The Weeknd</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">4</div>
+        <div class="trend-artist">Sabrina Carpenter</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">5</div>
+        <div class="trend-artist">Chappell Roan</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="trend-card">
+      <div class="trend-region">Europe</div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">1</div>
+        <div class="trend-artist">Taylor Swift</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">2</div>
+        <div class="trend-artist">Billie Eilish</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">3</div>
+        <div class="trend-artist">The Weeknd</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">4</div>
+        <div class="trend-artist">Sabrina Carpenter</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">5</div>
+        <div class="trend-artist">Chappell Roan</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="trend-card">
+      <div class="trend-region">Asia</div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">1</div>
+        <div class="trend-artist">Taylor Swift</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">2</div>
+        <div class="trend-artist">Billie Eilish</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">3</div>
+        <div class="trend-artist">The Weeknd</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">4</div>
+        <div class="trend-artist">Sabrina Carpenter</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+      <div class="trend-row">
+        <div class="trend-rank">5</div>
+        <div class="trend-artist">Chappell Roan</div>
+        <div class="trend-score ">
+          20.0
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <div class="footer">
+    <div class="footer-disclaimer">
+      Metrics based on Spotify's public Web API (follower counts and popularity scores, not stream counts)
+      and Instagram public profile data (follower counts and post engagement visible without login — reach
+      and impressions require artist-level API access). Chart data scraped from Official Charts UK
+      (officialcharts.com) and Billboard (billboard.com) — new entrants tracked weekly.
+      Press coverage from 16 publications, past two weeks, weighted by recency.
+      Momentum scores measure current weekly activity only — not predictions.
+      Full streaming analytics require artist-level API access with artist consent.
+    </div>
+    <div class="footer-actions">
+      <a class="footer-link" href="https://umgtracker.github.io/#manage">Pause emails</a>
+      <a class="footer-link" href="https://umgtracker.github.io/#manage">Manage artists</a>
+      <a class="footer-link" href="https://umgtracker.github.io">View dashboard</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Secrets — never commit these
+.env
+.env.local
+.env.production
+
+# Database files — these stay local
+database/staging.db
+database/parquet/
+*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/
+
+# Spotify cached token (contains live Bearer token — never commit)
+.cache
+.spotifycache
+
+# Windows artifacts
+nul

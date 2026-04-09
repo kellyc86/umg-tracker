@@ -1,0 +1,76 @@
+name: UMG Artist Intelligence Pipeline
+
+# Phase 2 deployment — NOT activated until local testing confirmed.
+# See CLAUDE.md: "Deployment strategy — IMPORTANT"
+# To activate: push to GitHub, add secrets in repo Settings → Secrets.
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'           # Monday 7am UTC — full weekly pipeline + email
+    - cron: '0 6 * * 2,3,4,5,6,0' # Tue-Sun 6am UTC — press + charts only (fast)
+  workflow_dispatch:               # Manual trigger for testing
+    inputs:
+      mode:
+        description: 'Run mode override (weekly / daily-press / prototype)'
+        required: false
+        default: ''
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: playwright install chromium
+
+      - name: Install Playwright system dependencies
+        run: playwright install-deps chromium
+
+      - name: Determine run mode
+        id: mode
+        run: |
+          if [ -n "${{ github.event.inputs.mode }}" ]; then
+            echo "mode=${{ github.event.inputs.mode }}" >> $GITHUB_OUTPUT
+          else
+            DAY=$(date +%u)
+            if [ "$DAY" = "1" ]; then
+              echo "mode=weekly" >> $GITHUB_OUTPUT
+            else
+              echo "mode=daily-press" >> $GITHUB_OUTPUT
+            fi
+          fi
+
+      - name: Run pipeline
+        env:
+          SPOTIFY_CLIENT_ID:     ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SENDGRID_API_KEY:      ${{ secrets.SENDGRID_API_KEY }}
+          EMAIL_FROM:            ${{ secrets.EMAIL_FROM }}
+          EMAIL_FROM_NAME:       ${{ secrets.EMAIL_FROM_NAME }}
+        run: |
+          MODE=${{ steps.mode.outputs.mode }}
+          echo "Running in mode: $MODE"
+          if [ "$MODE" = "weekly" ]; then
+            python run_pipeline.py --mode weekly --email
+          else
+            python run_pipeline.py --mode $MODE
+          fi
+
+      - name: Upload database artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pipeline-database
+          path: database/staging.db
+          retention-days: 7

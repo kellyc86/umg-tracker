@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UMG Artist Intelligence — Weekly Digest</title>
+<style>
+  body{margin:0;padding:0;background:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;}
+  .wrapper{max-width:640px;margin:0 auto;background:#0a0a0a;}
+  /* Header */
+  .header{background:#111;border-bottom:2px solid #e8b020;padding:32px 40px 24px;}
+  .header-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e8b020;margin-bottom:8px;}
+  .header-title{font-size:26px;font-weight:700;color:#fff;margin:0 0 4px;}
+  .header-sub{font-size:13px;color:#888;margin:0;}
+  /* Section headers */
+  .section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e8b020;padding:28px 40px 10px;border-top:1px solid #1e1e1e;}
+  .section-note{font-size:12px;color:#555;padding:0 24px 12px;line-height:1.6;}
+  /* Momentum bands */
+  .band-breakout{color:#e8b020;font-weight:700;}
+  .band-active{color:#4caf7d;font-weight:600;}
+  .band-monitoring{color:#888;}
+  /* Artist card */
+  .artist-card{margin:0 24px 16px;background:#1a1a1a;border-radius:10px;overflow:hidden;border:1px solid #2a2a2a;}
+  .artist-card-header{padding:18px 22px 14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #222;}
+  .artist-name{font-size:18px;font-weight:700;color:#fff;margin:0 0 2px;}
+  .artist-handle{font-size:12px;color:#666;}
+  .momentum-badge{text-align:right;}
+  .momentum-number{font-size:28px;font-weight:800;color:#e8b020;line-height:1;}
+  .momentum-band{font-size:10px;letter-spacing:1px;margin-top:3px;}
+  .artist-card-body{padding:16px 22px;}
+  /* Metric rows */
+  .metric-section{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#555;padding:10px 0 4px;border-bottom:1px solid #1e1e1e;margin-bottom:4px;}
+  .metric-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1e1e1e;}
+  .metric-row:last-child{border-bottom:none;}
+  .metric-label{font-size:12px;color:#888;}
+  .metric-value{font-size:13px;font-weight:600;color:#fff;}
+  .metric-value.up{color:#4caf7d;}
+  .metric-value.down{color:#e05252;}
+  .metric-value.neutral{color:#aaa;}
+  /* Badges */
+  .pill-up{display:inline-block;background:#0d2b1a;color:#4caf7d;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+  .pill-new{display:inline-block;background:#1a1000;color:#e8b020;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;}
+  .pill-chart{display:inline-block;background:#1a0010;color:#e05252;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;}
+  .pill-breakout{display:inline-block;background:#1a1000;color:#e8b020;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;border:1px solid #e8b020;}
+  /* Breakout alert */
+  .breakout-alert{margin:0 24px 16px;background:#1a1500;border:1px solid #e8b020;border-radius:8px;padding:14px 18px;display:flex;align-items:flex-start;gap:12px;}
+  .breakout-text{font-size:13px;color:#e8b020;font-weight:700;}
+  .breakout-sub{font-size:12px;color:#a07a10;margin-top:2px;}
+  /* Chart position block */
+  .chart-block{background:#111;border:1px solid #2a2a2a;border-radius:6px;padding:10px 14px;margin:8px 0;}
+  .chart-name{font-size:10px;color:#e05252;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .chart-pos{font-size:20px;font-weight:800;color:#fff;}
+  .chart-meta{font-size:11px;color:#666;margin-top:2px;}
+  .movement-up{color:#4caf7d;}
+  .movement-down{color:#e05252;}
+  /* Press link */
+  .press-link{display:block;margin:8px 0 0;padding:10px 14px;background:#111;border-radius:6px;border:1px solid #2a2a2a;text-decoration:none;}
+  .press-source{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;}
+  .press-headline{font-size:13px;color:#ccc;margin-top:3px;line-height:1.4;}
+  /* Instagram unavailable */
+  .ig-unavailable{font-size:12px;color:#555;padding:8px 0;font-style:italic;}
+  /* Chart entrants section */
+  .entrant-card{margin:0 24px 10px;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:8px;padding:14px 18px;}
+  .entrant-chart-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+  .badge-uk{background:#0a1a2a;color:#4a9eff;}
+  .badge-us{background:#2a0a0a;color:#e05252;}
+  .entrant-artist{font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;}
+  .entrant-track{font-size:12px;color:#888;}
+  .entrant-pos{font-size:13px;color:#aaa;margin-top:4px;}
+  /* Top 10 global */
+  .global-list{margin:0 24px 16px;}
+  .global-row{display:flex;align-items:center;padding:10px 14px;background:#1a1a1a;border:1px solid #222;border-radius:6px;margin-bottom:6px;}
+  .global-rank{font-size:22px;font-weight:800;color:#2a2a2a;min-width:44px;font-family:Georgia,serif;}
+  .global-info{flex:1;}
+  .global-artist{font-size:14px;font-weight:600;color:#fff;}
+  .global-sub{font-size:11px;color:#666;margin-top:2px;}
+  .global-score{text-align:right;}
+  .global-score-num{font-size:18px;font-weight:700;color:#e8b020;}
+  .global-band{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;}
+  /* Artists to Watch */
+  .atw-card{margin:0 24px 10px;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:8px;padding:14px 18px;display:flex;align-items:flex-start;gap:16px;}
+  .atw-rank{font-family:Georgia,serif;font-size:28px;font-weight:700;color:#2a2a2a;min-width:32px;line-height:1;}
+  .atw-body{flex:1;}
+  .atw-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;}
+  .atw-reason{font-size:12px;color:#888;line-height:1.5;margin-bottom:8px;}
+  .atw-stats{display:flex;gap:12px;flex-wrap:wrap;}
+  .atw-stat{font-size:11px;color:#555;}
+  .atw-stat span{color:#aaa;font-weight:600;}
+  .atw-source{font-size:11px;color:#e8b020;margin-top:6px;}
+  .atw-link{color:#555;text-decoration:none;font-size:12px;margin-top:2px;display:block;}
+  .atw-link:hover{color:#e8b020;}
+  /* Regional */
+  .trends-grid{margin:0 24px 8px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .trend-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;padding:14px 16px;}
+  .trend-region{font-size:10px;color:#e8b020;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+  .trend-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1f1f1f;}
+  .trend-row:last-child{border-bottom:none;}
+  .trend-rank{font-size:11px;color:#444;min-width:20px;}
+  .trend-artist{font-size:12px;color:#ccc;flex:1;padding:0 8px;}
+  .trend-score{font-size:11px;color:#888;}
+  .trend-score.high{color:#4caf7d;}
+  /* Top stories */
+  .story-link{display:block;margin:0 24px 8px;padding:12px 16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;text-decoration:none;}
+  .story-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+  .story-source{font-size:10px;color:#e8b020;text-transform:uppercase;letter-spacing:1px;}
+  .story-date{font-size:10px;color:#444;}
+  .story-headline{font-size:13px;color:#ccc;line-height:1.4;}
+  .story-artist-chip{display:inline-block;background:#1a1a00;color:#e8b020;font-size:10px;padding:2px 8px;border-radius:20px;margin-top:6px;}
+  /* Footer */
+  .footer{padding:28px 40px;border-top:1px solid #1e1e1e;}
+  .footer-disclaimer{font-size:11px;color:#444;line-height:1.7;margin-bottom:16px;}
+  .footer-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .footer-link{font-size:11px;color:#555;text-decoration:none;border:1px solid #2a2a2a;padding:6px 14px;border-radius:4px;}
+  .footer-link:hover{color:#e8b020;border-color:#e8b020;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ── Header ────────────────────────────────────────────────────── -->
+  <div class="header">
+    <div class="header-label">Universal Music Group · Artist Intelligence</div>
+    <div class="header-title">Weekly Artist Intelligence Report</div>
+    <div class="header-sub">
+      {{ report_date }} &nbsp;·&nbsp; {{ artist_count }} artist{% if artist_count != 1 %}s{% endif %} tracked
+      &nbsp;·&nbsp; {{ press_sources_count }} publications monitored
+    </div>
+  </div>
+
+  <!-- ── Chart New Entrants ─────────────────────────────────────────── -->
+  {% if chart_entrants %}
+  <div class="section-label">New to the Charts This Week</div>
+  <p class="section-note">
+    Artists entering the official charts for the first time.
+    Scraped from Official Charts UK and Billboard Hot 100.
+  </p>
+  {% for entry in chart_entrants %}
+  <div class="entrant-card">
+    <span class="entrant-chart-badge {% if entry.market == 'UK' %}badge-uk{% else %}badge-us{% endif %}">
+      {{ entry.chart_name }}
+    </span>
+    <div class="entrant-artist">{{ entry.artist_name }}</div>
+    {% if entry.track_title %}<div class="entrant-track">{{ entry.track_title }}</div>{% endif %}
+    <div class="entrant-pos">#{{ entry.chart_position }} &nbsp;·&nbsp; New entry this week</div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <!-- ── Your Artists ───────────────────────────────────────────────── -->
+  <div class="section-label">Your Artists</div>
+
+  {% for artist in your_artists %}
+
+  {% if artist.breakout_flag %}
+  <div class="breakout-alert">
+    <div>
+      <div class="breakout-text">&#128640; {{ artist.name }} is breaking out</div>
+      <div class="breakout-sub">
+        +{{ artist.spotify_growth_pct }}% Spotify growth this week
+        &nbsp;·&nbsp; Momentum score: {{ artist.momentum_score }}/100
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="artist-card">
+    <div class="artist-card-header">
+      <div>
+        <div class="artist-name">{{ artist.name }}</div>
+        <div class="artist-handle">
+          {% if artist.instagram_handle %}@{{ artist.instagram_handle }} &nbsp;·&nbsp; {% endif %}
+          Tracking since {{ artist.tracking_since }}
+        </div>
+      </div>
+      <div class="momentum-badge">
+        <div class="momentum-number">{{ artist.momentum_score if artist.momentum_score else '—' }}</div>
+        <div class="momentum-band
+          {% if artist.momentum_score and artist.momentum_score >= 70 %}band-breakout
+          {% elif artist.momentum_score and artist.momentum_score >= 40 %}band-active
+          {% else %}band-monitoring{% endif %}">
+          {{ artist.momentum_band }}
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card-body">
+
+      <!-- Spotify -->
+      <div class="metric-section">Spotify</div>
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">{{ artist.follower_count | format_number }}</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Popularity score</span>
+        <span class="metric-value">{{ artist.popularity_score }} / 100</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Week-on-week growth</span>
+        <span class="metric-value {% if artist.spotify_growth_pct > 0 %}up{% elif artist.spotify_growth_pct < 0 %}down{% else %}neutral{% endif %}">
+          {% if artist.spotify_growth_pct > 0 %}+{% endif %}{{ artist.spotify_growth_pct }}%
+          {% if artist.spotify_growth_pct >= 15 %}&nbsp;<span class="pill-up">RISING</span>{% endif %}
+        </span>
+      </div>
+      {% if artist.top_track %}
+      <div class="metric-row">
+        <span class="metric-label">Top track</span>
+        <span class="metric-value neutral">{{ artist.top_track }}</span>
+      </div>
+      {% endif %}
+
+      <!-- Official Charts -->
+      {% if artist.charts %}
+      <div class="metric-section">Official Charts</div>
+      {% for chart in artist.charts %}
+      <div class="chart-block">
+        <div class="chart-name">{{ chart.chart_name }}</div>
+        <div>
+          <span class="chart-pos">#{{ chart.chart_position }}</span>
+          {% if chart.is_new_entry %}&nbsp;<span class="pill-new">NEW ENTRY</span>{% endif %}
+          {% if chart.movement is not none and chart.movement != 0 %}
+          &nbsp;<span class="{% if chart.movement > 0 %}movement-up{% else %}movement-down{% endif %}">
+            {% if chart.movement > 0 %}&#9650;{% else %}&#9660;{% endif %}
+            {{ chart.movement | abs }} from last week
+          </span>
+          {% endif %}
+        </div>
+        {% if chart.weeks_on_chart %}
+        <div class="chart-meta">{{ chart.weeks_on_chart }} week{% if chart.weeks_on_chart != 1 %}s{% endif %} on chart
+          {% if chart.track_title %}&nbsp;·&nbsp; {{ chart.track_title }}{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <!-- Instagram -->
+      <div class="metric-section">Instagram</div>
+      {% if artist.ig_rate_limited %}
+      <div class="ig-unavailable">
+        Data unavailable this week — Instagram rate-limited.
+        Will retry on next collection cycle.
+      </div>
+      {% elif artist.instagram_engagement %}
+      <div class="metric-row">
+        <span class="metric-label">Engagement rate</span>
+        <span class="metric-value {% if artist.instagram_engagement > 3 %}up{% else %}neutral{% endif %}">
+          {{ artist.instagram_engagement }}%
+        </span>
+      </div>
+      {% if artist.instagram_followers %}
+      <div class="metric-row">
+        <span class="metric-label">Followers</span>
+        <span class="metric-value">{{ artist.instagram_followers | format_number }}</span>
+      </div>
+      {% endif %}
+      {% if artist.latest_post_url %}
+      <div class="metric-row">
+        <span class="metric-label">Latest post</span>
+        <span class="metric-value neutral">
+          <a href="{{ artist.latest_post_url }}" style="color:#888;text-decoration:none;">
+            {{ artist.latest_post_likes | format_number }} likes
+            &nbsp;·&nbsp; {{ artist.latest_post_comments }} comments
+          </a>
+        </span>
+      </div>
+      {% endif %}
+      {% else %}
+      <div class="ig-unavailable">No Instagram data available.</div>
+      {% endif %}
+
+      <!-- Press — past two weeks -->
+      {% if artist.press_articles %}
+      <div class="metric-section">Press — Past Two Weeks</div>
+      {% for article in artist.press_articles %}
+      <a class="press-link" href="{{ article.url }}" target="_blank" rel="noopener noreferrer">
+        <div class="press-source">{{ article.source }}{% if article.tier == 1 %} &#9679;{% endif %}</div>
+        <div class="press-headline">{{ article.headline }}</div>
+      </a>
+      {% endfor %}
+      {% endif %}
+
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- ── Global Top 10 ─────────────────────────────────────────────── -->
+  <div class="section-label">Global Top 10 — Rising Artists</div>
+  <p class="section-note">
+    Ranked by momentum score (Spotify velocity 60% · Instagram engagement 30% · Press 10%).
+    Scores measure current activity only — not predictions.
+    &nbsp;&#9632; 70-100 Breakout territory &nbsp;&#9632; 40-69 Active momentum &nbsp;&#9632; 0-39 Monitoring
+  </p>
+  <div class="global-list">
+    {% for entry in global_top_10 %}
+    <div class="global-row">
+      <div class="global-rank">{{ loop.index }}</div>
+      <div class="global-info">
+        <div class="global-artist">
+          {{ entry.artist_name }}
+          {% if entry.breakout_flag %}&nbsp;<span class="pill-breakout">BREAKOUT</span>{% endif %}
+          {% if entry.chart_entry and entry.chart_entry.is_new_entry %}&nbsp;<span class="pill-chart">CHART ENTRY</span>{% endif %}
+        </div>
+        <div class="global-sub">
+          {% if entry.spotify_growth_pct %}+{{ entry.spotify_growth_pct }}% Spotify{% endif %}
+          {% if entry.press_mentions %}&nbsp;·&nbsp; {{ entry.press_mentions }} press mention{% if entry.press_mentions != 1 %}s{% endif %}{% endif %}
+          {% if entry.chart_entry %}&nbsp;·&nbsp; {{ entry.chart_entry.chart_name }} #{{ entry.chart_entry.chart_position }}{% endif %}
+        </div>
+      </div>
+      <div class="global-score">
+        <div class="global-score-num">{{ entry.momentum_score }}</div>
+        <div class="global-band">{{ entry.band }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── Artists to Watch ────────────────────────────────────────── -->
+  {% if artists_to_watch %}
+  <div class="section-label">Artists to Watch — Editorial × Data Signal</div>
+  <p class="section-note">
+    Cross-referenced from {{ press_sources_count }} publications this week.
+    These artists have both editorial coverage and measurable Spotify momentum.
+  </p>
+  {% for artist in artists_to_watch %}
+  <div class="atw-card">
+    <div class="atw-rank">{{ loop.index }}</div>
+    <div class="atw-body">
+      <div class="atw-name">{{ artist.artist_name }}</div>
+      <div class="atw-reason">{{ artist.reason }}</div>
+      <div class="atw-stats">
+        <div class="atw-stat">Spotify growth <span>+{{ artist.spotify_growth }}%</span></div>
+        <div class="atw-stat">Press score <span>{{ artist.press_score }}</span></div>
+        {% if artist.instagram_eng %}<div class="atw-stat">IG engagement <span>{{ artist.instagram_eng }}%</span></div>{% endif %}
+      </div>
+      {% if artist.top_source %}
+      <div class="atw-source">{{ artist.top_source }}</div>
+      {% if artist.top_headline and artist.top_url %}
+      <a class="atw-link" href="{{ artist.top_url }}" target="_blank" rel="noopener noreferrer">
+        {{ artist.top_headline[:80] }}{% if artist.top_headline|length > 80 %}…{% endif %}
+      </a>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <!-- ── Biggest Stories This Week ─────────────────────────────────── -->
+  {% if top_stories %}
+  <div class="section-label">Biggest Stories — Past Two Weeks</div>
+  <p class="section-note">Top stories by credibility weight × recency. 16 publications monitored.</p>
+  {% for story in top_stories %}
+  <a class="story-link" href="{{ story.article_url }}" target="_blank" rel="noopener noreferrer">
+    <div class="story-meta">
+      <span class="story-source">
+        {{ story.source_name }}
+        {% if story.source_tier == 1 %} &#9679;{% endif %}
+      </span>
+      <span class="story-date">
+        {% if story.published_at %}{{ story.published_at[:10] }}{% endif %}
+      </span>
+    </div>
+    <div class="story-headline">{{ story.article_title }}</div>
+    {% if story.artists_mentioned %}
+    <span class="story-artist-chip">{{ story.artists_mentioned }}</span>
+    {% endif %}
+  </a>
+  {% endfor %}
+  {% endif %}
+
+  <!-- ── Regional Momentum ─────────────────────────────────────────── -->
+  <div class="section-label">Regional Momentum</div>
+  <p class="section-note">Based on Spotify editorial playlists per market and official chart geography.</p>
+  <div class="trends-grid">
+    {% for region, artists in regional_trends.items() %}
+    <div class="trend-card">
+      <div class="trend-region">{{ region }}</div>
+      {% for entry in artists %}
+      <div class="trend-row">
+        <div class="trend-rank">{{ loop.index }}</div>
+        <div class="trend-artist">{{ entry.artist_name }}</div>
+        <div class="trend-score {% if entry.momentum_score >= 60 %}high{% endif %}">
+          {{ entry.momentum_score }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <div class="footer">
+    <div class="footer-disclaimer">
+      Metrics based on Spotify's public Web API (follower counts and popularity scores, not stream counts)
+      and Instagram public profile data (follower counts and post engagement visible without login — reach
+      and impressions require artist-level API access). Chart data scraped from Official Charts UK
+      (officialcharts.com) and Billboard (billboard.com) — new entrants tracked weekly.
+      Press coverage from {{ press_sources_count }} publications, past two weeks, weighted by recency.
+      Momentum scores measure current weekly activity only — not predictions.
+      Full streaming analytics require artist-level API access with artist consent.
+    </div>
+    <div class="footer-actions">
+      <a class="footer-link" href="{{ unsubscribe_url }}">Pause emails</a>
+      <a class="footer-link" href="{{ manage_url }}">Manage artists</a>
+      <a class="footer-link" href="{{ website_url }}">View dashboard</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

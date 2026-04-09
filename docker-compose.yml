@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+
+  pipeline:
+    build: .
+    env_file: .env
+    volumes:
+      - ./database:/app/database
+    command: python run_pipeline.py --mode prototype
+
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./database:/app/database
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    depends_on:
+      - pipeline
